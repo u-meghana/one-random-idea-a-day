@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One Random Idea a Day</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="One Random Idea a Day — daily creative prompts, inventions, micro-projects and thought experiments." />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>One Random Idea a Day</h1>
+      <p class="tagline">Tiny prompts, huge possibilities — one idea for today, every day.</p>
+    </header>
+
+    <section class="card today-card" aria-live="polite">
+      <div class="meta">
+        <div class="date" id="idea-date"></div>
+        <div class="controls">
+          <button id="random-btn" title="Get a new random idea">Random ✨</button>
+          <button id="save-fav-btn" title="Save this idea to favorites">♡ Save</button>
+        </div>
+      </div>
+
+      <h2 id="idea-title" class="idea-title">Loading...</h2>
+      <p id="idea-body" class="idea-body"></p>
+
+      <div class="actions">
+        <button id="copy-btn">Copy</button>
+        <button id="share-btn">Share</button>
+        <button id="archive-open">View Archive 📅</button>
+      </div>
+    </section>
+
+    <section class="card small-card" id="add-idea">
+      <h3>Add your own idea</h3>
+      <textarea id="new-idea-text" placeholder="Type an idea you'd like to store..."></textarea>
+      <div class="row">
+        <input id="new-idea-title" placeholder="Short title (optional)" />
+        <button id="add-idea-btn">Add</button>
+      </div>
+      <small class="muted">Stored locally on your device. No accounts required.</small>
+    </section>
+
+    <section class="card small-card" id="favorites">
+      <h3>Favorites</h3>
+      <ul id="favorites-list" class="list"></ul>
+      <div class="row">
+        <button id="clear-favs">Clear favorites</button>
+      </div>
+    </section>
+
+    <aside id="archive" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-panel">
+        <button class="close" id="archive-close">✕</button>
+        <h3>Idea Archive</h3>
+        <label for="date-picker">Pick a date:</label>
+        <input id="date-picker" type="date" />
+        <div id="picked-idea" class="picked-idea"></div>
+
+        <h4>Past 7 days</h4>
+        <ul id="past-list" class="list"></ul>
+      </div>
+    </aside>
+
+    <footer>
+      <small>Made with ♥ — deterministic daily idea uses the date as a seed. Works offline after first load.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
